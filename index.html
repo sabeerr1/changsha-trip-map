@@ -11,8 +11,8 @@
 <script>
 /* 部署构建时由 CI 注入真实高德凭据；本地直接打开时保持占位并走手动填写模式 */
 window.__AMAP_BUILD__=false;
-window.__AMAP_KEY__="__AMAP_KEY__";
-window.__AMAP_SEC__="__AMAP_SEC__";
+window.__AMAP_KEY__="KEY_PH_F5671";
+window.__AMAP_SEC__="SEC_PH_F5671";
 </script>
 </head>
 <body>
@@ -83,5 +83,11 @@ function buildLayers(AMap){
  map.setFitView(overlays.day1.concat(overlays.day2,overlays.day3,overlays.extra),false,[70,360,70,70]);
 }
 document.getElementById('connect').addEventListener('click',()=>{const k=document.getElementById('amapKey').value.trim(),c=document.getElementById('amapCode').value.trim();if(!k||!c){alert('请先填写 Key 和安全密钥。');return;}loadAMap(k,c);});
+(function(){
+ /* 已注入凭据（线上构建产物）时自动连接；未注入（本地源码）时保留手动填写界面 */
+ if(window.__AMAP_BUILD__&&window.__AMAP_KEY__&&window.__AMAP_SEC__){
+  loadAMap(window.__AMAP_KEY__,window.__AMAP_SEC__);
+ }
+})();
 </script>
 </body></html>
