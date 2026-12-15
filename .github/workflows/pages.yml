@@ -1,0 +1,48 @@
+name: Deploy static content to Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Inject AMap credentials (from GitHub Secrets only, never committed)
+        env:
+          AMAP_KEY: ${{ secrets.AMAP_KEY }}
+          AMAP_SEC: ${{ secrets.AMAP_SEC }}
+        run: |
+          python3 - <<'EOF'
+          import os
+          p='index.html'
+          s=open(p,encoding='utf-8').read()
+          s=s.replace('__AMAP_KEY__', os.environ['AMAP_KEY'])
+          s=s.replace('__AMAP_SEC__', os.environ['AMAP_SEC'])
+          s=s.replace('__AMAP_BUILD__=false','__AMAP_BUILD__=true')
+          open(p,'w',encoding='utf-8').write(s)
+          EOF
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

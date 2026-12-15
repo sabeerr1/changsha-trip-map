@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>长沙旅行地图｜高德地图版</title>
+<style>
+*{box-sizing:border-box}html,body,#map{height:100%;width:100%;margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}#map{background:#e8edf0}.panel{position:absolute;z-index:1000;top:12px;left:12px;width:320px;max-height:calc(100% - 24px);overflow:auto;background:rgba(255,255,255,.97);border-radius:14px;box-shadow:0 3px 18px #0003;padding:15px}.panel h1{font-size:19px;margin:0 0 5px}.sub{font-size:12px;color:#667085;line-height:1.5;margin-bottom:10px}.group{border-top:1px solid #e8eaed;padding:9px 0}.group h3{font-size:14px;margin:0 0 6px}.group label{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6px 0;cursor:pointer}.group input{margin-top:2px}.route-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.actions button,.setup button{border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:8px 10px;font-size:12px;cursor:pointer}.note{font-size:11px;color:#667085;line-height:1.5;margin-top:9px}.status{position:absolute;z-index:1001;right:12px;top:12px;background:#fff;border:1px solid #d0d5dd;border-radius:8px;padding:8px 11px;font-size:12px;box-shadow:0 1px 6px #0002;max-width:280px}.setup{position:absolute;z-index:2000;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;padding:16px}.setup-card{width:min(440px,100%);background:white;border-radius:16px;padding:22px;box-shadow:0 10px 35px #0004}.setup-card h2{margin:0 0 8px;font-size:20px}.setup-card p{font-size:13px;color:#596579;line-height:1.55}.setup-card label{display:block;font-size:13px;font-weight:600;margin:13px 0 5px}.setup-card input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}.setup-card button{background:#2563eb;color:white;border:0;padding:10px 16px;font-size:14px;margin-top:16px}.setup-card .fine{font-size:11px;color:#8a5b17;background:#fff8e8;padding:9px;border-radius:8px}.poi-pin{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;transform:translate(-50%,-50%);font-size:12px;font-weight:700;color:#182230}.poi-pin .tag{background:#fff;border:1px solid #d6dce5;border-left:4px solid var(--c);border-radius:6px;padding:4px 7px;box-shadow:0 1px 6px #0003}.poi-pin .dot{width:11px;height:11px;border-radius:50%;background:var(--c);border:2px solid white;box-shadow:0 1px 4px #0005;flex:none}.amap-info-content{font-size:13px;line-height:1.6}.navlink{display:inline-block;margin-top:5px;color:#1769aa;text-decoration:none}
+@media(max-width:650px){.panel{top:8px;left:8px;width:min(290px,calc(100% - 16px));max-height:43vh;padding:11px}.panel h1{font-size:16px}.sub{font-size:11px}.group{padding:6px 0}.group label{font-size:12px;margin:4px 0}.note{font-size:10px}.status{top:auto;bottom:10px;right:8px;max-width:210px}}
+</style>
+<script src="https://webapi.amap.com/loader.js"></script>
+<script>
+/* 部署构建时由 CI 注入真实高德凭据；本地直接打开时保持占位并走手动填写模式 */
+window.__AMAP_BUILD__=false;
+window.__AMAP_KEY__="__AMAP_KEY__";
+window.__AMAP_SEC__="__AMAP_SEC__";
+</script>
+</head>
+<body>
+<div id="map"></div><div id="status" class="status">等待填写高德地图凭据</div>
+<div class="panel">
+<h1>长沙旅行地图</h1><div class="sub">高德真实地图底图｜点击景点查看介绍与导航。支持拖动、滚轮/双指缩放。</div>
+<div class="group"><h3><span class="route-dot" style="background:#e4574f"></span>DAY 1 · 市中心夜游</h3><label><input type="checkbox" checked data-layer="day1">显示路线与景点</label><div class="sub">五一广场 → IFS国金中心 → 黄兴路步行街 → 坡子街/太平老街 → 超级文和友 → 杜甫江阁</div></div>
+<div class="group"><h3><span class="route-dot" style="background:#3182ce"></span>DAY 2 · 橘子洲—岳麓山</h3><label><input type="checkbox" checked data-layer="day2">显示路线与景点</label><div class="sub">橘子洲 → 青年毛泽东艺术雕塑 → 岳麓山 → 爱晚亭 → 岳麓书院 → 湖南大学</div></div>
+<div class="group"><h3><span class="route-dot" style="background:#299b68"></span>DAY 3 · 博物馆与老城</h3><label><input type="checkbox" checked data-layer="day3">显示路线与景点</label><div class="sub">湖南博物院 → 烈士公园 → 潮宗街 → 开福寺</div></div>
+<div class="group"><h3><span class="route-dot" style="background:#8c63b8"></span>可选扩展</h3><label><input type="checkbox" checked data-layer="extra">显示可选景点</label><div class="sub">谢子龙影像艺术馆、李自健美术馆、万家丽广场</div></div>
+<div class="actions"><button id="fit">查看全部景点</button><button id="reset">恢复初始视图</button><button id="reconfig">重新配置Key</button></div>
+<div class="note">底图：高德地图。景点位置为旅行规划用近似定位；路线连线仅表示游览顺序，不代表实际道路或实时步行导航。出发前请点击景点导航核实入口。</div>
+</div>
+<div class="setup" id="setup"><div class="setup-card"><h2>连接高德真实地图</h2><p>请在这里本地填写刚刚创建/重置后的 Web端（JS API）Key 和安全密钥。输入内容只在当前页面内存中使用，不会发送到聊天。</p><label for="amapKey">高德 Web端 Key</label><input id="amapKey" autocomplete="off" spellcheck="false" placeholder="粘贴你的 Web端 Key"><label for="amapCode">安全密钥 securityJsCode</label><input id="amapCode" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴刚刚重置后的安全密钥"><p class="fine">安全提示：明文安全密钥仅适合本地开发测试。不要把填写了密钥的 HTML 文件公开上传或分享；正式公开部署应改用服务端代理。</p><button id="connect">连接高德地图</button></div></div>
+<script>
+const places=[
+{n:'五一广场',c:[112.9736,28.1928],g:'day1',d:'长沙市中心核心商圈，适合作为夜游起点。',a:'五一广场 长沙'},
+{n:'IFS国金中心',c:[112.9730,28.1952],g:'day1',d:'大型商业综合体，顶部有知名公共艺术装置。',a:'长沙IFS国金中心'},
+{n:'黄兴路步行街',c:[112.9730,28.1920],g:'day1',d:'市中心主要步行商业街，适合逛街与小吃。',a:'黄兴路步行街 长沙'},
+{n:'坡子街',c:[112.9705,28.1900],g:'day1',d:'长沙传统商业街区，美食店铺集中。',a:'坡子街 长沙'},
+{n:'太平老街',c:[112.9681,28.1950],g:'day1',d:'保留传统街巷风貌的热门街区。',a:'太平老街 长沙'},
+{n:'超级文和友',c:[112.9745,28.1905],g:'day1',d:'以老长沙街巷场景为特色的餐饮体验空间。',a:'超级文和友 长沙'},
+{n:'杜甫江阁',c:[112.9700,28.1865],g:'day1',d:'位于湘江东岸，适合欣赏江景与夜景。',a:'杜甫江阁 长沙'},
+{n:'橘子洲',c:[112.95482,28.17017],g:'day2',d:'湘江中的狭长洲岛，景区范围较大。',a:'橘子洲 长沙'},
+{n:'青年毛泽东艺术雕塑',c:[112.9547,28.1710],g:'day2',d:'橘子洲标志性雕塑。',a:'橘子洲头 毛泽东青年艺术雕塑'},
+{n:'岳麓山',c:[112.9315,28.1869],g:'day2',d:'长沙代表性山岳景区，建议预留较多游览时间。',a:'岳麓山 长沙'},
+{n:'爱晚亭',c:[112.93217,28.18401],g:'day2',d:'岳麓山著名古亭。',a:'爱晚亭 长沙'},
+{n:'岳麓书院',c:[112.93517,28.18392],g:'day2',d:'历史悠久的传统书院，入内参观请核实预约与开放信息。',a:'岳麓书院 长沙'},
+{n:'湖南大学',c:[112.93925,28.17957],g:'day2',d:'岳麓山南麓高校校园，可与书院、爱晚亭组合游览。',a:'湖南大学 长沙'},
+{n:'湖南博物院',c:[112.98784,28.21526],g:'day3',d:'重点参观马王堆汉墓相关文物，务必提前查看预约规则。',a:'湖南博物院'},
+{n:'烈士公园',c:[112.99976,28.21458],g:'day3',d:'城市大型公园，可按体力与时间选择游览。',a:'湖南烈士公园 长沙'},
+{n:'潮宗街',c:[112.9715,28.2025],g:'day3',d:'老城历史街区，适合慢逛与拍照。',a:'潮宗街 长沙'},
+{n:'开福寺',c:[112.97273,28.22807],g:'day3',d:'长沙历史寺院。',a:'开福寺 长沙'},
+{n:'谢子龙影像艺术馆',c:[112.94170,28.12133],g:'extra',d:'现代建筑与影像艺术展览空间。',a:'谢子龙影像艺术馆'},
+{n:'李自健美术馆',c:[112.94396,28.12250],g:'extra',d:'以绘画展览为特色的美术馆。',a:'李自健美术馆'},
+{n:'万家丽广场',c:[113.0350,28.1930],g:'extra',d:'大型商业综合体，可作为可选城市观景/购物点。',a:'万家丽广场 长沙'}
+];
+const colors={day1:'#e4574f',day2:'#3182ce',day3:'#299b68',extra:'#8c63b8'};
+const sequences={day1:['五一广场','IFS国金中心','黄兴路步行街','坡子街','太平老街','超级文和友','杜甫江阁'],day2:['橘子洲','青年毛泽东艺术雕塑','岳麓山','爱晚亭','岳麓书院','湖南大学'],day3:['湖南博物院','烈士公园','潮宗街','开福寺']};
+let map=null, overlays={day1:[],day2:[],day3:[],extra:[]}, infoWindow=null;
+const statusEl=document.getElementById('status');
+function status(t){statusEl.textContent=t;}
+function loadAMap(key,code){
+ status('正在连接高德地图…');
+ window._AMapSecurityConfig={securityJsCode:code};
+ AMapLoader.load({key,version:'2.0',plugins:['AMap.Scale','AMap.ToolBar']}).then(AMap=>{
+  document.getElementById('setup').style.display='none';
+  map=new AMap.Map('map',{viewMode:'2D',zoom:12,center:[112.970,28.190],resizeEnable:true, mapStyle:'amap://styles/normal'});
+  map.addControl(new AMap.Scale());map.addControl(new AMap.ToolBar({position:'RB'}));
+  infoWindow=new AMap.InfoWindow({offset:new AMap.Pixel(0,-28),closeWhenClickMap:true});
+  buildLayers(AMap);status('高德真实地图已连接');
+ }).catch(err=>{console.error(err);status('高德地图加载失败：请检查Key、安全密钥及域名设置');alert('高德地图加载失败。请核对 Web端(JS API) Key、安全密钥是否匹配，以及高德控制台的域名白名单设置。详细错误请按 F12 查看控制台。');});
+}
+function buildLayers(AMap){
+ const offsets={day1:[[48,4],[50,-18],[50,22],[-52,15],[-55,-18],[50,4],[-48,10]],day2:[[48,0],[-55,-20],[-50,-16],[-50,18],[50,0],[-50,18]],day3:[[50,0],[50,18],[-50,-16],[50,0]],extra:[[50,0],[-50,18],[50,0]]};
+ const idx={day1:0,day2:0,day3:0,extra:0};
+ places.forEach(p=>{
+  const off=offsets[p.g][idx[p.g]++]||[50,0];
+  const marker=new AMap.Marker({position:p.c,anchor:'center',offset:new AMap.Pixel(off[0],off[1]),title:p.n,content:`<div class="poi-pin" style="--c:${colors[p.g]}"><span class="dot"></span><span class="tag">${p.n}</span></div>`,zIndex:120});
+  marker.on('click',()=>{const nav='https://uri.amap.com/search?keyword='+encodeURIComponent(p.a)+'&city=长沙市&callnative=0';infoWindow.setContent(`<b>${p.n}</b><br>${p.d}<br><a class="navlink" href="${nav}" target="_blank" rel="noopener">在高德地图中搜索/导航 ↗</a>`);infoWindow.open(map,p.c);});
+  overlays[p.g].push(marker);
+ });
+ Object.entries(sequences).forEach(([g,names])=>{const path=names.map(n=>places.find(p=>p.n===n).c);const line=new AMap.Polyline({path,strokeColor:colors[g],strokeWeight:5,strokeOpacity:.8,strokeStyle:'dashed',lineJoin:'round',zIndex:80});overlays[g].push(line);});
+ Object.keys(overlays).forEach(g=>map.add(overlays[g]));
+ document.querySelectorAll('[data-layer]').forEach(cb=>cb.addEventListener('change',()=>{const g=cb.dataset.layer;if(cb.checked)map.add(overlays[g]);else map.remove(overlays[g]);}));
+ const all=places.map(p=>p.c);document.getElementById('fit').onclick=()=>map.setFitView(overlays.day1.concat(overlays.day2,overlays.day3,overlays.extra),false,[70,360,70,70]);document.getElementById('reset').onclick=()=>map.setZoomAndCenter(12,[112.970,28.190]);
+ document.getElementById('reconfig').onclick=()=>{if(map){map.destroy();map=null;}document.getElementById('setup').style.display='flex';status('等待重新配置高德地图');};
+ map.setFitView(overlays.day1.concat(overlays.day2,overlays.day3,overlays.extra),false,[70,360,70,70]);
+}
+document.getElementById('connect').addEventListener('click',()=>{const k=document.getElementById('amapKey').value.trim(),c=document.getElementById('amapCode').value.trim();if(!k||!c){alert('请先填写 Key 和安全密钥。');return;}loadAMap(k,c);});
+</script>
+</body></html>
